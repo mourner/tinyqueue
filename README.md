@@ -33,6 +33,10 @@ const array = [];
 while (queue.length) array.push(queue.pop());
 ```
 
+Items that compare equal can be popped in any order. For first-in, first-out ordering among ties,
+assign each item an increasing insertion index and compare that index when the priorities are equal
+(e.g. `(a, b) => a.priority - b.priority || a.index - b.index`).
+
 For a faster number-based queue, see [flatqueue](https://github.com/mourner/flatqueue).
 
 ### Install
